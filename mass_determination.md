@@ -18,3 +18,5 @@ Respectively, these correspond to no adaptation whatsoever, the AM algorithm fro
 Optionally, should one wish to resume a previous MCMC run, this can be done by specifying `--mcmc-in=MCMCFILE` and `--cov-in=COVFILE` where MCMCFILE is a previous result file whereas COVFILE is the corresponding .cov file.
 
 The MCMC output is organized into several different files: `OUTFILE.cov` contains the latest MCMC proposal matrix (updated every 500 accepted proposals), `OUTFILE.res` the residuals of every fifth accepted proposal, `OUTFILE.mean.res` the mean residuals over all accepted proposals (updated every 500th accepted proposal)
+
+TBA: document the output formats
