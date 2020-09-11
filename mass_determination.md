@@ -19,4 +19,4 @@ Optionally, should one wish to resume a previous MCMC run, this can be done by s
 
 The MCMC output is organized into several different files: `OUTFILE.cov` contains the latest MCMC proposal matrix (updated every 500 accepted proposals), `OUTFILE.res` the residuals of every fifth accepted proposal, `OUTFILE.mean.res` the mean residuals over all accepted proposals (updated every 500th accepted proposal)
 
-TBA: document the output formats
+The residuals are outputted per object and separated by lines of four asterisks (* * * *) while whole sets from separate proposals are separated by the line 'END'. Per line, the RA & Dec residuals are shown in arc seconds followed by an integer denoting whether the observation has been rejected as an outlier (1 = not an outlier, 0 = is an outlier).
