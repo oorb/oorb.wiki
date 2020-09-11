@@ -2,6 +2,7 @@
 * [Installation](https://github.com/oorb/oorb/wiki/Installation)  
 * [Usage](https://github.com/oorb/oorb/wiki/Usage)
   * [Orbit determination](https://github.com/oorb/oorb/wiki/Orbits)
+  * [Mass determination](https://github.com/oorb/oorb/wiki/mass_determination)
   * [Ephemeris generation & orbit propagation](https://github.com/oorb/oorb/wiki/ephemeris_and_propagation)
   * [Data and time conversions](https://github.com/oorb/oorb/wiki/Conversions)  
   * [Generation of synthetic data and noise](https://github.com/oorb/oorb/wiki/Synth)  
