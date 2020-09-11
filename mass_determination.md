@@ -1,4 +1,4 @@
-OpenOrb currently has two separate tasks for asteroid mass estimation.
+OpenOrb currently has two separate tasks for asteroid mass estimation. For both tasks, we recommend that orbits (ORBITFILE) are computed via oorb's `lsl` task first.
 
 ## --task=mass_estimation_march --obs-in=OBSERVATIONFILE --orb-in=ORBITFILE --output=OUTFILE ##
 
