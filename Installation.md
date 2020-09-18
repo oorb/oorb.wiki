@@ -136,6 +136,7 @@ the test suite.
 See additional information in the comments next to the `coverage` target in
 the [Makefile](Makefile).
 
+# Installing and Setting Up
 ## Generating and updating additional data files ##
 
 ### Planetary ephemerides ###
@@ -185,8 +186,6 @@ Updated via the OOrb git repository.
 ### TAI minus UTC ###
 
 Updated via the OOrb git repository.
-
-## Installing and Setting Up
 
 ### Installing
 
