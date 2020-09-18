@@ -186,16 +186,51 @@ Updated via the OOrb git repository.
 
 Updated via the OOrb git repository.
 
-## Setting environment variables ##
+## Installing and Setting Up
 
-Finally, you need to tell `oorb` where to find the different files. This is easiest to do through environment variables which you declare in the configuration file for the shell (e.g., `.profile` on Mac OS X and `.bash_profile` on Linux). For the Bash shell you need to add the following lines to the configuration file of your shell, for example as follows:
+### Installing
 
-> `export OORBROOT=$HOME/oorb` 
+To install the binaries and data files to their destination directory, run:
 
-> `export OORB_DATA=$OORBROOT/data`
+```bash
+make install
+```
 
-> `export OORB_CONF=$OORBROOT/main/oorb.conf`
+This will copy all that's needed into the directory given by `--prefix` to
+`./configure` (or `/usr/local`, if none was given). As most Unix
+distributions have `/usr/local/bin` on the default path, you should now be able
+to run oorb by typing `oorb`.
 
-> `export OORB_GNUPLOT_SCRIPTS_DIR=$OORBROOT/gnuplot/`
+If configured to build `pyoorb`, `pyoorb` will be installed into the default
+`site-path` path of the Python used to build it. This means you'll be able
+to `import pyoorb` from Python without any special setup. If you wish to
+install `pyoorb` elsewhere, you can customize its install path with:
+
+```bash
+env PYTHON_SITE_PATH=/where/pyoorb/should/be/installed make install 
+```
+
+Note that you will have to add that path to `PYTHONPATH`, to make `pyoorb`
+discoverable to Python.
+
+### Running from the source directory ##
+
+If you wish to run `oorb` from the source directory, you need to tell it
+where to find the different files.  This is easiest to do through
+environment variables which you declare in the configuration file for the
+shell (e.g., `.profile` on Mac OS X and `.bash_profile` on Linux).  For the
+Bash shell you need to add the following lines to the configuration file of
+your shell:
+
+```bash
+export OORBROOT=$HOME/oorb
+export OORB_DATA=$OORBROOT/data
+export OORB_CONF=$OORBROOT/main/oorb.conf
+export OORB_GNUPLOT_SCRIPTS_DIR=$OORBROOT/gnuplot/
+```
 
 Of course, if you have stored the files elsewhere, adapt the above to your setup.
+
+
+
+
