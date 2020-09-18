@@ -93,10 +93,10 @@ make -j4
 ```
 
 The `-j4` command line arguments tells `make` to compile up to four targets in
-parallel (making a better use of today's multi-core machines).
+parallel (making a better use of today's multi-core machines). You may wish to replace 4 with the number of threads available on your system.
 
 Now you have a working executable called `oorb` in the `OORBROOT/bin/`
-directory.  To do something useful, you need to provide the software
+directory. In addition, you need to provide the software
 additional data files which will be prepared in the next section.
 
 
@@ -140,13 +140,11 @@ the [Makefile](Makefile).
 
 ### Planetary ephemerides ###
 
-The [DE405](http://ssd.jpl.nasa.gov/?planet_eph_export) planetary ephemerides provided by the [Solar System Dynamics Group](http://ssd.jpl.nasa.gov/) at the Jet Propulsion Laboratory need to be converted to binary format (e.g., `de430.dat`) only once by doing
+The [DE430](http://ssd.jpl.nasa.gov/?planet_eph_export) planetary ephemerides provided by the [Solar System Dynamics Group](http://ssd.jpl.nasa.gov/) at the Jet Propulsion Laboratory need to be converted to binary format (e.g., `de430.dat`) only once by doing
 
-> `cd OORBROOT/data/JPL_ephemeris/`
-
-> `make`
-
-> `make test`
+```bash
+make ephem
+```
 
 ### BC430 Asteroid ephemerides ### 
 
