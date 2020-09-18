@@ -218,7 +218,7 @@ If you wish to run `oorb` from the source directory, you need to tell it
 where to find the different files.  This is easiest to do through
 environment variables which you declare in the configuration file for the
 shell (e.g., `.profile` on Mac OS X and `.bash_profile` on Linux).  For the
-Bash shell you need to add the following lines to the configuration file of
+Bash shell you need to add something like the following lines to the configuration file of
 your shell:
 
 ```bash
