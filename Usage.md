@@ -6,7 +6,7 @@ The full path to the OOrb configuration file is specified by
   1. the `$OORB_CONF` environment variable
   1. the current directory assuming the default name (`oorb.conf`)
 
-in this order. That is, option #1 overrides #2 which overrides #3. The path to the default configuration file is `OORBROOT/main/oorb.conf`.
+in this order. That is, option #1 overrides #2 which overrides #3. The default configuration file can be found in `oorb/main/oorb.conf`.
 
 ## Supported file formats ##
 
