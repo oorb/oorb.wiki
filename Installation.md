@@ -1,29 +1,140 @@
-# Installation #
 
-## Requirements ##
+# Installation using `conda` #
 
-  * git
-  * make
-  * a Fortran 90/95 compiler
+The easiest way to install OOrb on Linux and OSX 64-bit systems is using the
+conda installer, which requires some form of this package manager to be
+installed on your system (e.g., conda, anaconda, miniconda):
+
+```bash
+conda install -c defaults -c conda-forge openorb
+```
+
+For more details on the OOrb conda package please refer to [this
+website](https://github.com/conda-forge/openorb-feedstock).
+
+## Installing additional ephemerides files ##
+
+OpenOrb comes with JPL's DE430 by default. Additional ephemerides 
+can be installed using:
+
+```bash
+conda install -c defaults -c conda-forge openorb-data-de405
+```
+
+for JPL's DE405 or
+
+```bash
+conda install -c defaults -c conda-forge openorb-data-bc430
+```
+
+for Baer & Chesley (2017).
+
+# Building from source 
+## Prerequisites ##
+
+To build OOrb:
+
+  * GNU `make`
+  * a Fortran 90/95 compiler (`gfortran` is best tested)
+  * `curl` (usually comes with macOS and Linux by default)
+  * The `lapack` library (comes with macOS by default)
+
+To run unit tests:
+
+  * `pytest`
+
+To build the documentation:
+  * `latex`
+  * `dvips`
 
 Optionally, you may also wish to install gnuplot which OOrb uses for plotting and latex for compiling some additional documentation.
 
-## Compiling ##
+An easy way to bootstrap a complete build environment is with
+[`conda`](https://conda.io/en/latest/), which comes preinstalled with
+the [Anaconda Python Distribution](https://www.anaconda.com/distribution/),
+or [Miniconda](https://conda.io/en/latest/miniconda.html). For example,
+this will install everything that's needed (including the compilers) on a
+macOS machine:
 
-In the root directory of your OOrb installation (=`OORBROOT`) do
+```bash
+conda create -n oorb-dev python numpy pytest gfortran_osx-64
+conda activate oorb-dev
+```
 
-> `make all_clean`
+On Linux it's probably better to use your distribution's `gfortran`; simply
+omit it from the line above. Of course, distribution packages may also be used for the other dependencies.
 
-> `./configure COMPILER TYPE`
+## Compilation
 
-where `COMPILER` is `gfortran`, `g95`, `intel`, `absoft`, `compaq`, `ibm`, `lahey`, or `sun`, and `TYPE` is either `opt` for optimized code or `deb` for code including debugging information. Then do
+### OOrb Command Line Tools
 
-> `cd main/`
+In the root directory of your OOrb installation (=`OORBROOT`) run
 
-> `make oorb`
+```bash
+./configure COMPILER TYPE --prefix INSTALL_PATH
+```
 
-Now you have a working executable called `oorb` in the `OORBROOT/main/` directory. To do something useful, you need to provide the software additional data files which will be prepared in the next section.
+where `COMPILER` is `gfortran`, `g95`, `intel`, `absoft`, `compaq`, `ibm`,
+`lahey`, or `sun`, and `TYPE` is either `opt` for optimized code or `deb`
+for code including debugging information. The `--prefix` line is optional;
+if given it tells `make install` where to install the binaries and data
+files after they have been built.
 
+A commonly used configuration is:
+```bash
+./configure gfortran opt --prefix=/opt/oorb
+```
+If left unspecified, the install prefix defaults to `/usr/local`.
+
+Once you have configured the source code, run `make` to build it:
+
+```bash
+make -j4
+```
+
+The `-j4` command line arguments tells `make` to compile up to four targets in
+parallel (making a better use of today's multi-core machines).
+
+Now you have a working executable called `oorb` in the `OORBROOT/bin/`
+directory.  To do something useful, you need to provide the software
+additional data files which will be prepared in the next section.
+
+
+### Building `pyoorb` -- the OOrb Python Bindings
+
+To build the Python bindings, you must configure OOrb with:
+
+```bash
+./configure COMPILER TYPE --with-pyoorb
+```
+
+They're not built by default, otherwise. Once configured, running `make` as
+discussed in the previous section will both build `oorb` and `pyoorb`.
+
+
+### Other `configure` options
+
+A few other options are available with `configure`, mostly allowing you to
+override default paths and/or executable names:
+
+  * `--with-python=<python interpreter name/path>`
+  * `--with-f2py=<f2py compuler name/path>`
+  * `--with-pytest=<pytest executable name/path>`
+
+
+### Building with test coverage logging (for developers)
+
+Running configure with:
+```bash
+./configure --coverage
+```
+will link OpenOrb with [`gcov`
+coverage](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html) libraries. These
+allow the developers to monitor the extent to which the code is covered by
+the test suite.
+
+See additional information in the comments next to the `coverage` target in
+the [Makefile](Makefile).
 
 ## Generating and updating additional data files ##
 
