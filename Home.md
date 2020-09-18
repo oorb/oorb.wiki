@@ -6,7 +6,7 @@ Ranging is optimized for cases where the amount of astrometry is scarce or spans
 
 In OOrb, tools for making ephemeris predictions and classification of objects (i.e., NEO-MBO-TNO) are also available.
 
-Additional documentation is available by doing
+Some additional documentation is available by doing
 
 > `cd doc`
 
