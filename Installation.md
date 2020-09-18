@@ -188,10 +188,14 @@ Updated via the OOrb git repository.
 
 ## Setting environment variables ##
 
-Finally, you need to tell `oorb` where to find the different files. This is easiest to do through environment variables which you declare in the configuration file for the shell (e.g., `.profile` on Mac OS X and `.bash_profile` on Linux). For the Bash shell you need to add the following lines to the configuration file of your shell:
+Finally, you need to tell `oorb` where to find the different files. This is easiest to do through environment variables which you declare in the configuration file for the shell (e.g., `.profile` on Mac OS X and `.bash_profile` on Linux). For the Bash shell you need to add the following lines to the configuration file of your shell, for example as follows:
 
-> `export OORB_DATA=OORBROOT/data`
+> `export OORBROOT=$HOME/oorb` 
 
-> `export OORB_CONF=OORBROOT/main/oorb.conf`
+> `export OORB_DATA=$OORBROOT/data`
 
-> `export OORB_GNUPLOT_SCRIPTS_DIR=OORBROOT/gnuplot/`
+> `export OORB_CONF=$OORBROOT/main/oorb.conf`
+
+> `export OORB_GNUPLOT_SCRIPTS_DIR=$OORBROOT/gnuplot/`
+
+Of course, if you have stored the files elsewhere, adapt the above to your setup.
