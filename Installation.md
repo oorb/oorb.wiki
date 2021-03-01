@@ -229,6 +229,9 @@ export OORB_GNUPLOT_SCRIPTS_DIR=$OORBROOT/gnuplot/
 ```
 
 Of course, if you have stored the files elsewhere, adapt the above to your setup.
+If the above variables are not defined, oorb will look for the data files in `PREFIX/share/oorb`
+and `PREFIX/share/oorb/gnuplot` for the gnuplot scripts, where `PREFIX` is an argument given during compilation.
+A packaged version of oorb may install the relevant files into the correct locations automatically.
 
 
 
