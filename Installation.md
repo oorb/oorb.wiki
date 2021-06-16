@@ -74,11 +74,11 @@ In the root directory of your OOrb installation (=`OORBROOT`) run
 ./configure COMPILER TYPE --prefix INSTALL_PATH
 ```
 
-where `COMPILER` is `gfortran`, `g95`, `intel`, `absoft`, `compaq`, `ibm`,
+where `COMPILER` is `gfortran`, `flang`, `conda`, `g95`, `intel`, `absoft`, `compaq`, `ibm`,
 `lahey`, or `sun`, and `TYPE` is either `opt` for optimized code or `deb`
 for code including debugging information. The `--prefix` line is optional;
 if given it tells `make install` where to install the binaries and data
-files after they have been built.
+files after they have been built. `conda` is a special option intended for use with libraries installed through `conda` only.
 
 A commonly used configuration is:
 ```bash
