@@ -6,16 +6,14 @@ This is the marching algorithm detailed in [Siltala & Granvik (2017)](https://ar
 
 Optionally a `--resolution` parameter may be given to specify the number of masses that are tested by the algorithm. As a general rule, higher values lead to more precise results at the expense of computation time. If not explicitly given, the default is `--resolution=300`.
 
-## --task=mass_estimation_mcmc --obs-in=OBSERVATIONFILE --orb-in=ORBITFILE --output=OUTFILE --adaptation=gaswam --nperturber=1 --norb=50000 ##
+## --task=mass_estimation_mcmc --obs-in=OBSERVATIONFILE --orb-in=ORBITFILE --output=OUTFILE --nperturber=1 ##
 
 This is the mass estimation algorithm as detailed in Siltala & Granvik [(2017](https://arxiv.org/abs/1706.09208),[2020)](https://arxiv.org/pdf/1911.05418.pdf)
 
-`--adaptation` specifies the MCMC flavor used which can be either `none`, `AM`, `ASWAM`, `RAM` or `GASWAM` where the GASWAM is the default.
-Respectively, these correspond to no adaptation whatsoever, the AM algorithm from our 2017 paper and the ASWAM, RAM and GASWAM algorithms described in the 2020 paper. GASWAM is recommended. 
-
 `--nperturber` specifies the number of perturbing asteroids whose mass is to be determined with 1 as the default value. 
 
-`--norb` specified the desired number of accepted MCMC proposals. 50000 is the default.
+Optionally, an initial mass may be given with the `--initial-masses` parameter.
+Additional options are available in the `oorb.conf` configuration file.
 
 Optionally, should one wish to resume a previous MCMC run, this can be done by specifying `--mcmc-in=MCMCFILE` and `--cov-in=COVFILE` where MCMCFILE is a previous result file whereas COVFILE is the corresponding .cov file.
 
