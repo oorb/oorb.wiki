@@ -175,7 +175,7 @@ updates a file called `OBSCODE.dat`.
 You may find the MPCORB orbit database useful for e.g. initial orbits to use with OOrb's least-squares solver. This may be obtained in the following manner:
 
 > `wget https://www.minorplanetcenter.net/iau/MPCORB/MPCORB.DAT`  
-> `./oorb --task=mpcorb --mpcorb=MPCORB.dat > MPCORB.orb `  
+> `./oorb --task=mpcorb --mpcorb=MPCORB.DAT > MPCORB.orb `  
 
 
 
