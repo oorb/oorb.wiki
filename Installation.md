@@ -121,6 +121,7 @@ override default paths and/or executable names:
   * `--with-f2py=<f2py compuler name/path>`
   * `--with-pytest=<pytest executable name/path>`
 
+Other compiler options not included in the default builds may be included with the `--with-compiler-options` argument, for example `./configure gfortran --with-compiler-options=-march=native`.
 
 ### Building with test coverage logging (for developers)
 
