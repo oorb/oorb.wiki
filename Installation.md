@@ -12,6 +12,13 @@ conda install -c defaults -c conda-forge openorb
 For more details on the OOrb conda package please refer to [this
 website](https://github.com/conda-forge/openorb-feedstock).
 
+If you are interested in the `pyoorb` library only, it may be alternatively be installed from PyPI through
+
+```
+pip install pyoorb
+```
+Please note that the PyPI package currently does not include the necessary datafiles for running pyoorb and they must be installed separately as described below.
+
 ## Installing additional ephemerides files ##
 
 OpenOrb comes with JPL's DE430 by default. Additional ephemerides 
